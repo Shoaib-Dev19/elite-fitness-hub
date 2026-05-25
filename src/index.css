@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-red: #dc2626; /* red-600 */
+  --color-brand-red-dark: #991b1b; /* red-800 */
+}
+
+/* Tailwind v4 Manual Dark Mode */
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Global Selection Color */
+::selection {
+  background-color: var(--color-brand-red);
+  color: white;
+}
+
+/* Glassmorphism Reusable Utility */
+.glass-nav {
+  @apply bg-white/90 dark:bg-black/80 backdrop-blur-md;
+}
+
+.glass-card {
+  @apply bg-white/10 dark:bg-white/5 backdrop-blur-lg border border-black/5 dark:border-white/10;
+}
+
+/* Smooth Theme Transition */
+* {
+  @apply transition-colors duration-300;
+}
